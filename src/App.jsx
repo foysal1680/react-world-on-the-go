@@ -1,13 +1,24 @@
 
+import { Suspense } from 'react'
 import './App.css'
-import { Country } from './components/countries/country'
+import { Countries } from './components/countries/countries'
+
+
+const countryPromise=fetch('https://openapi.programming-hero.com/api/all')
+  .then(res=>res.json())
+
 
 function App() {
  
 
   return (
     <>
-     < Country></Country>
+     <Suspense fallback={<p>Rial vai loding</p>}>
+
+       < Countries countryPromise={countryPromise} ></Countries>
+
+
+     </Suspense>
 
      
 
